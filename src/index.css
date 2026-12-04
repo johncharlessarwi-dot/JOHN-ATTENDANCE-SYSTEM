@@ -1064,3 +1064,11 @@ code {
   .sidebar.show { visibility: visible; }
   .sidebar > * { flex-shrink: 0; }
 }
+
+/* Responsive dashboard and accessible controls */
+:where(a,button,input,select,textarea,[role="button"]):focus-visible{outline:3px solid #45d9c2;outline-offset:3px}
+button,input,select{min-height:44px}
+:where(.panel,.card,.stat-card){min-width:0}
+@media(max-width:900px){.login{grid-template-columns:1fr}.login-art{padding:32px 7%}.hero{margin-top:8vh}.login-panel{padding:8%}.sidebar{width:220px}}
+@media(max-width:640px){.sidebar{position:static;width:100%;height:auto}.shell{display:flex;flex-direction:column}.login-panel h2{font-size:clamp(30px,8vw,42px)}.login-art{min-height:380px}.hero h1{font-size:clamp(38px,10vw,58px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
