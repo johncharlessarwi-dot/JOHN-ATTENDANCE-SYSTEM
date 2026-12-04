@@ -1075,3 +1075,7 @@ button,input,select{min-height:44px}
 
 /* Form feedback and interaction states */
 :where(input,select,textarea)::placeholder{color:#8ca0b5;opacity:1}:where(button:disabled){opacity:.55;cursor:not-allowed}.nav-item:focus-visible{outline:3px solid #45d9c2;outline-offset:3px}
+
+/* Typography and content layout refinements */
+:where(h1,h2,h3){text-wrap:balance}:where(p,li){text-wrap:pretty}.login-panel,.sidebar{min-width:0}
+
