@@ -10,6 +10,8 @@
 
 # AFAMS — Attendance & Focus Academic Management System
 
+[![Proprietary License](https://img.shields.io/badge/license-Proprietary-red.svg)](LICENSE)
+
 [![AFAMS build](https://github.com/johncharlessarwi-dot/JOHN-ATTENDANCE-SYSTEM/actions/workflows/afams-build.yml/badge.svg)](https://github.com/johncharlessarwi-dot/JOHN-ATTENDANCE-SYSTEM/actions/workflows/afams-build.yml)
 
 **Secure check-ins · Academic attendance review · Focus tools · Institution reporting**
