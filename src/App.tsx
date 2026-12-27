@@ -120,7 +120,10 @@ function App() {
   const [online, setOnline] = useState(navigator.onLine);
   const [locale, setLocale] = useState<AfamsLocale>(getInitialLocale);
   const t = (key: Parameters<typeof translate>[1]) => translate(locale, key);
-  useEffect(() => { saveLocale(locale); }, [locale]);
+  useEffect(() => {
+    saveLocale(locale);
+    document.documentElement.lang = locale;
+  }, [locale]);
   const [loading, setLoading] = useState(true),
     [busy, setBusy] = useState(false),
     [error, setError] = useState(''),
@@ -426,7 +429,7 @@ function App() {
               }}
             >
               <Icon size={18} />
-              {label}
+              {label === 'Overview' ? t('overview') : label === 'Attendance' ? t('attendance') : label === 'Timetable' ? t('timetable') : label === 'Announcements' ? t('announcements') : label === 'Reports' ? t('reports') : label === 'People' ? t('people') : label}
             </button>
           ))}
         </nav>
@@ -440,7 +443,7 @@ function App() {
           </div>
           <button className="nav-item" aria-current={view === 'Settings' ? 'page' : undefined} onClick={() => { setView('Settings'); setMobile(false); }}>
             <Settings size={18} />
-            Settings
+            {t('settings')}
           </button>
           <div className="account">
             <div className="avatar">
@@ -448,7 +451,7 @@ function App() {
             </div>
             <div>
               <b>{profile?.name || user.name || 'Campus user'}</b>
-              <small>{roleLabel[role]}</small>
+              <small>{locale === 'sw' ? ({ student: 'Mwanafunzi', lecturer: 'Mhadhiri', administrator: 'Msimamizi', class_rep: 'Mwakilishi wa darasa', super_admin: 'Msimamizi mkuu' } as Record<Role, string>)[role] : roleLabel[role]}</small>
             </div>
             <button className="icon" onClick={signOut} title="Sign out">
               <LogOut size={17} />
@@ -469,10 +472,16 @@ function App() {
             >
               <Menu />
             </button>
-            AFAMS <span>/</span> <b>{view}</b>
+            AFAMS <span>/</span> <b>{view === 'Overview' ? t('overview') : view === 'Attendance' ? t('attendance') : view === 'Timetable' ? t('timetable') : view === 'Announcements' ? t('announcements') : view === 'Reports' ? t('reports') : view}</b>
           </div>
           <div className="top-actions">
-            <label className="language-control" style={{ display: 'flex', alignItems: 'center', gap: 6, color: '#91a2b8', fontSize: 11 }}>\n              {t('language')}\n              <select aria-label={t('language')} value={locale} onChange={e => setLocale(e.target.value as AfamsLocale)} style={{ background: '#111e2e', color: '#dce8f3', border: '1px solid #26384b', borderRadius: 6, padding: '6px 8px' }}>\n                <option value="en">{t('english')}</option>\n                <option value="sw">{t('swahili')}</option>\n              </select>\n            </label>\n            <span className="operational">
+            <label className="language-control" style={{ display: 'flex', alignItems: 'center', gap: 6, color: '#91a2b8', fontSize: 11 }}>
+              {t('language')}
+              <select aria-label={t('language')} value={locale} onChange={e => setLocale(e.target.value as AfamsLocale)} style={{ background: '#111e2e', color: '#dce8f3', border: '1px solid #26384b', borderRadius: 6, padding: '6px 8px' }}>
+                <option value="en">{t('english')}</option>
+                <option value="sw">{t('swahili')}</option>
+              </select>
+            </label>\n            <span className="operational">
               <i /> SYSTEM OPERATIONAL
             </span>
             <Bell size={18} />
