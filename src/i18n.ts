@@ -23,7 +23,18 @@ type TranslationKey =
   | 'lecturer'
   | 'administrator'
   | 'classRepresentative'
-  | 'superAdmin';
+  | 'superAdmin'
+  | 'welcome'
+  | 'smarterCampus'
+  | 'makeEvery'
+  | 'momentCount'
+  | 'attendanceAcademicFocus'
+  | 'yourCampus'
+  | 'inSync'
+  | 'signInInstitution'
+  | 'secureSignIn'
+  | 'protectedAccess'
+  | 'preparingWorkspace';
 
 const messages: Record<AfamsLocale, Record<TranslationKey, string>> = {
   en: {
@@ -50,6 +61,17 @@ const messages: Record<AfamsLocale, Record<TranslationKey, string>> = {
     administrator: 'Administrator',
     classRepresentative: 'Class Representative',
     superAdmin: 'Super Admin',
+    welcome: 'Welcome to AFAMS',
+    smarterCampus: 'The smarter campus',
+    makeEvery: 'Make every',
+    momentCount: 'moment count.',
+    attendanceAcademicFocus: 'Attendance, academic focus and institutional insight — connected in one secure workspace.',
+    yourCampus: 'Your campus,',
+    inSync: 'in sync.',
+    signInInstitution: 'Sign in with your institution-approved account to continue to your workspace.',
+    secureSignIn: 'Secure sign in',
+    protectedAccess: 'Protected access · Role-based permissions',
+    preparingWorkspace: 'Preparing your academic workspace…',
   },
   sw: {
     language: 'Lugha',
@@ -75,6 +97,17 @@ const messages: Record<AfamsLocale, Record<TranslationKey, string>> = {
     administrator: 'Msimamizi',
     classRepresentative: 'Mwakilishi wa darasa',
     superAdmin: 'Msimamizi mkuu',
+    welcome: 'Karibu AFAMS',
+    smarterCampus: 'Chuo chenye akili zaidi',
+    makeEvery: 'Fanya kila',
+    momentCount: 'wakati uwe na maana.',
+    attendanceAcademicFocus: 'Mahudhurio, umakini wa masomo na taarifa za taasisi — vyote katika eneo moja salama.',
+    yourCampus: 'Chuo chako,',
+    inSync: 'katika mfumo mmoja.',
+    signInInstitution: 'Ingia kwa kutumia akaunti iliyoidhinishwa na taasisi yako ili kuendelea.',
+    secureSignIn: 'Ingia kwa usalama',
+    protectedAccess: 'Ufikiaji salama · Ruhusa kulingana na majukumu',
+    preparingWorkspace: 'Inaandaa eneo lako la masomo…',
   },
 };
 
