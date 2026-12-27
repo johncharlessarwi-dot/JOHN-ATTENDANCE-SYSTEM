@@ -42,6 +42,7 @@ import {
   Settings,
 } from 'lucide-react';
 import { Trophy } from 'lucide-react';
+import { getInitialLocale, saveLocale, translate, type AfamsLocale } from './i18n';
 
 type Role = 'student' | 'lecturer' | 'class_rep' | 'administrator' | 'super_admin';
 type Profile = { userId: string; email?: string; name?: string; role: Role };
@@ -117,6 +118,12 @@ function App() {
     [profile, setProfile] = useState<Profile | null>(null),
     [data, setData] = useState<Workspace | null>(null);
   const [online, setOnline] = useState(navigator.onLine);
+  const [locale, setLocale] = useState<AfamsLocale>(getInitialLocale);
+  const t = (key: Parameters<typeof translate>[1]) => translate(locale, key);
+  useEffect(() => {
+    saveLocale(locale);
+    document.documentElement.lang = locale;
+  }, [locale]);
   const [loading, setLoading] = useState(true),
     [busy, setBusy] = useState(false),
     [error, setError] = useState(''),
@@ -315,7 +322,7 @@ function App() {
       <div className="loading">
         <div className="brand">AF</div>
         <div className="spinner" />
-        <span>Preparing your academic workspace…</span>
+        <span>{t('preparingWorkspace')}</span>
       </div>
     );
   if (!user)
@@ -330,15 +337,14 @@ function App() {
             </div>
           </div>
           <div className="hero">
-            <span className="eyebrow">THE SMARTER CAMPUS</span>
+            <span className="eyebrow">{t('smarterCampus')}</span>
             <h1>
-              Make every
+              {t('makeEvery')}
               <br />
-              <em>moment count.</em>
+              <em>{t('momentCount')}</em>
             </h1>
             <p>
-              Attendance, academic focus and institutional insight — connected
-              in one secure workspace.
+              {t('attendanceAcademicFocus')}
             </p>
             <div className="orb">
               <GraduationCap size={46} />
@@ -346,21 +352,29 @@ function App() {
           </div>
         </section>
         <section className="login-panel">
-          <span className="eyebrow">WELCOME TO AFAMS</span>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, marginBottom: 18 }}>
+            <span className="eyebrow">{t('welcome')}</span>
+            <label className="language-control" style={{ display: 'flex', alignItems: 'center', gap: 6, color: '#91a2b8', fontSize: 11 }}>
+              {t('language')}
+              <select aria-label={t('language')} value={locale} onChange={e => setLocale(e.target.value as AfamsLocale)} style={{ background: '#111e2e', color: '#dce8f3', border: '1px solid #26384b', borderRadius: 6, padding: '6px 8px' }}>
+                <option value="en">English</option>
+                <option value="sw">Kiswahili</option>
+              </select>
+            </label>
+          </div>
           <h2>
-            Your campus,
+            {t('yourCampus')}
             <br />
-            in sync.
+            {t('inSync')}
           </h2>
           <p>
-            Sign in with your institution-approved account to continue to your
-            workspace.
+            {t('signInInstitution')}
           </p>
           <button className="primary wide" onClick={signIn}>
-            <ShieldCheck size={18} /> Secure sign in <ArrowUpRight size={17} />
+            <ShieldCheck size={18} /> {t('secureSignIn')} <ArrowUpRight size={17} />
           </button>
           <div className="security">
-            <ShieldCheck size={16} /> Protected access · Role-based permissions
+            <ShieldCheck size={16} /> {t('protectedAccess')}
           </div>
           {error && <div className="alert bad">{error}</div>}
           <small className="legal">
@@ -393,7 +407,7 @@ function App() {
   ];
   return (
     <div className="shell">
-      {!online && <div className="offline-banner">Offline mode: cached app shell only. Sign-in, attendance check-in and API actions need an internet connection.</div>}
+      {!online && <div className="offline-banner">{locale === 'sw' ? 'Hali ya nje ya mtandao: programu iliyohifadhiwa pekee. Kuingia, kuhakiki mahudhurio na huduma za API zinahitaji intaneti.' : 'Offline mode: cached app shell only. Sign-in, attendance check-in and API actions need an internet connection.'}</div>}
       <aside id="workspace-sidebar" className={'sidebar ' + (mobile ? 'show' : '')}>
         <div className="brand-row">
           <div className="brand">AF</div>
@@ -409,7 +423,7 @@ function App() {
             <X />
           </button>
         </div>
-        <div className="nav-caption">WORKSPACE</div>
+        <div className="nav-caption">{locale === 'sw' ? 'ENEO LA KAZI' : 'WORKSPACE'}</div>
         <nav>
           {nav.map(([label, Icon]: any) => (
             <button
@@ -422,7 +436,7 @@ function App() {
               }}
             >
               <Icon size={18} />
-              {label}
+              {label === 'Overview' ? t('overview') : label === 'Attendance' ? t('attendance') : label === 'Timetable' ? t('timetable') : label === 'Announcements' ? t('announcements') : label === 'Reports' ? t('reports') : label === 'People' ? t('people') : label}
             </button>
           ))}
         </nav>
@@ -436,7 +450,7 @@ function App() {
           </div>
           <button className="nav-item" aria-current={view === 'Settings' ? 'page' : undefined} onClick={() => { setView('Settings'); setMobile(false); }}>
             <Settings size={18} />
-            Settings
+            {t('settings')}
           </button>
           <div className="account">
             <div className="avatar">
@@ -444,7 +458,7 @@ function App() {
             </div>
             <div>
               <b>{profile?.name || user.name || 'Campus user'}</b>
-              <small>{roleLabel[role]}</small>
+              <small>{locale === 'sw' ? ({ student: 'Mwanafunzi', lecturer: 'Mhadhiri', administrator: 'Msimamizi', class_rep: 'Mwakilishi wa darasa', super_admin: 'Msimamizi mkuu' } as Record<Role, string>)[role] : roleLabel[role]}</small>
             </div>
             <button className="icon" onClick={signOut} title="Sign out">
               <LogOut size={17} />
@@ -465,10 +479,16 @@ function App() {
             >
               <Menu />
             </button>
-            AFAMS <span>/</span> <b>{view}</b>
+            AFAMS <span>/</span> <b>{view === 'Overview' ? t('overview') : view === 'Attendance' ? t('attendance') : view === 'Timetable' ? t('timetable') : view === 'Announcements' ? t('announcements') : view === 'Reports' ? t('reports') : view}</b>
           </div>
           <div className="top-actions">
-            <span className="operational">
+            <label className="language-control" style={{ display: 'flex', alignItems: 'center', gap: 6, color: '#91a2b8', fontSize: 11 }}>
+              {t('language')}
+              <select aria-label={t('language')} value={locale} onChange={e => setLocale(e.target.value as AfamsLocale)} style={{ background: '#111e2e', color: '#dce8f3', border: '1px solid #26384b', borderRadius: 6, padding: '6px 8px' }}>
+                <option value="en">{t('english')}</option>
+                <option value="sw">{t('swahili')}</option>
+              </select>
+            </label>\n            <span className="operational">
               <i /> SYSTEM OPERATIONAL
             </span>
             <Bell size={18} />
