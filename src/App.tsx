@@ -322,7 +322,7 @@ function App() {
       <div className="loading">
         <div className="brand">AF</div>
         <div className="spinner" />
-        <span>Preparing your academic workspace…</span>
+        <span>{t('preparingWorkspace')}</span>
       </div>
     );
   if (!user)
@@ -337,15 +337,14 @@ function App() {
             </div>
           </div>
           <div className="hero">
-            <span className="eyebrow">THE SMARTER CAMPUS</span>
+            <span className="eyebrow">{t('smarterCampus')}</span>
             <h1>
-              Make every
+              {t('makeEvery')}
               <br />
-              <em>moment count.</em>
+              <em>{t('momentCount')}</em>
             </h1>
             <p>
-              Attendance, academic focus and institutional insight — connected
-              in one secure workspace.
+              {t('attendanceAcademicFocus')}
             </p>
             <div className="orb">
               <GraduationCap size={46} />
@@ -353,21 +352,29 @@ function App() {
           </div>
         </section>
         <section className="login-panel">
-          <span className="eyebrow">WELCOME TO AFAMS</span>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, marginBottom: 18 }}>
+            <span className="eyebrow">{t('welcome')}</span>
+            <label className="language-control" style={{ display: 'flex', alignItems: 'center', gap: 6, color: '#91a2b8', fontSize: 11 }}>
+              {t('language')}
+              <select aria-label={t('language')} value={locale} onChange={e => setLocale(e.target.value as AfamsLocale)} style={{ background: '#111e2e', color: '#dce8f3', border: '1px solid #26384b', borderRadius: 6, padding: '6px 8px' }}>
+                <option value="en">English</option>
+                <option value="sw">Kiswahili</option>
+              </select>
+            </label>
+          </div>
           <h2>
-            Your campus,
+            {t('yourCampus')}
             <br />
-            in sync.
+            {t('inSync')}
           </h2>
           <p>
-            Sign in with your institution-approved account to continue to your
-            workspace.
+            {t('signInInstitution')}
           </p>
           <button className="primary wide" onClick={signIn}>
-            <ShieldCheck size={18} /> Secure sign in <ArrowUpRight size={17} />
+            <ShieldCheck size={18} /> {t('secureSignIn')} <ArrowUpRight size={17} />
           </button>
           <div className="security">
-            <ShieldCheck size={16} /> Protected access · Role-based permissions
+            <ShieldCheck size={16} /> {t('protectedAccess')}
           </div>
           {error && <div className="alert bad">{error}</div>}
           <small className="legal">
