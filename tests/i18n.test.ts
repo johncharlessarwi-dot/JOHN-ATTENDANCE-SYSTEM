@@ -9,6 +9,12 @@ describe('AFAMS English and Kiswahili translations', () => {
     expect(translate('sw', 'reports')).toBe('Ripoti');
   });
 
+  it('translates authentication and loading copy in both languages', () => {
+    expect(translate('en', 'secureSignIn')).toBe('Secure sign in');
+    expect(translate('sw', 'secureSignIn')).toBe('Ingia kwa usalama');
+    expect(translate('sw', 'preparingWorkspace')).toBe('Inaandaa eneo lako la masomo…');
+  });
+
   it('falls back to English as the default locale outside the browser', () => {
     expect(getInitialLocale()).toBe('en');
   });
