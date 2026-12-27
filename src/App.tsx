@@ -42,6 +42,7 @@ import {
   Settings,
 } from 'lucide-react';
 import { Trophy } from 'lucide-react';
+import { getInitialLocale, saveLocale, translate, type AfamsLocale } from './i18n';
 
 type Role = 'student' | 'lecturer' | 'class_rep' | 'administrator' | 'super_admin';
 type Profile = { userId: string; email?: string; name?: string; role: Role };
@@ -117,6 +118,9 @@ function App() {
     [profile, setProfile] = useState<Profile | null>(null),
     [data, setData] = useState<Workspace | null>(null);
   const [online, setOnline] = useState(navigator.onLine);
+  const [locale, setLocale] = useState<AfamsLocale>(getInitialLocale);
+  const t = (key: Parameters<typeof translate>[1]) => translate(locale, key);
+  useEffect(() => { saveLocale(locale); }, [locale]);
   const [loading, setLoading] = useState(true),
     [busy, setBusy] = useState(false),
     [error, setError] = useState(''),
@@ -393,7 +397,7 @@ function App() {
   ];
   return (
     <div className="shell">
-      {!online && <div className="offline-banner">Offline mode: cached app shell only. Sign-in, attendance check-in and API actions need an internet connection.</div>}
+      {!online && <div className="offline-banner">{locale === 'sw' ? 'Hali ya nje ya mtandao: programu iliyohifadhiwa pekee. Kuingia, kuhakiki mahudhurio na huduma za API zinahitaji intaneti.' : 'Offline mode: cached app shell only. Sign-in, attendance check-in and API actions need an internet connection.'}</div>}
       <aside id="workspace-sidebar" className={'sidebar ' + (mobile ? 'show' : '')}>
         <div className="brand-row">
           <div className="brand">AF</div>
@@ -409,7 +413,7 @@ function App() {
             <X />
           </button>
         </div>
-        <div className="nav-caption">WORKSPACE</div>
+        <div className="nav-caption">{locale === 'sw' ? 'ENEO LA KAZI' : 'WORKSPACE'}</div>
         <nav>
           {nav.map(([label, Icon]: any) => (
             <button
@@ -468,7 +472,7 @@ function App() {
             AFAMS <span>/</span> <b>{view}</b>
           </div>
           <div className="top-actions">
-            <span className="operational">
+            <label className="language-control" style={{ display: 'flex', alignItems: 'center', gap: 6, color: '#91a2b8', fontSize: 11 }}>\n              {t('language')}\n              <select aria-label={t('language')} value={locale} onChange={e => setLocale(e.target.value as AfamsLocale)} style={{ background: '#111e2e', color: '#dce8f3', border: '1px solid #26384b', borderRadius: 6, padding: '6px 8px' }}>\n                <option value="en">{t('english')}</option>\n                <option value="sw">{t('swahili')}</option>\n              </select>\n            </label>\n            <span className="operational">
               <i /> SYSTEM OPERATIONAL
             </span>
             <Bell size={18} />
