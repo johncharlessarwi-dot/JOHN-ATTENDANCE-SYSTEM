@@ -880,7 +880,8 @@ function App() {
         </div>
         <footer>
           AFAMS · Attendance & Focus Academic Management System{' '}
-          <span>Built for smarter academic operations ✦</span>
+          <span>Happy New Year 2027 · Built for smarter academic operations ✦</span>
+          <small>© 2027 AFAMS. All rights reserved.</small>
         </footer>
       </main>
       {sessionOpen && (
